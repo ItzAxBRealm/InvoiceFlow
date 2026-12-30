@@ -2,5 +2,8 @@
   <Folder Name="/src/" />
   <Folder Name="/src/backend/">
     <Project Path="src/backend/InvoiceFlow.Api/InvoiceFlow.Api.csproj" />
+    <Project Path="src/backend/InvoiceFlow.Application/InvoiceFlow.Application.csproj" />
+    <Project Path="src/backend/InvoiceFlow.Domain/InvoiceFlow.Domain.csproj" />
+    <Project Path="src/backend/InvoiceFlow.Infrastructure/InvoiceFlow.Infrastructure.csproj" />
   </Folder>
 </Solution>
