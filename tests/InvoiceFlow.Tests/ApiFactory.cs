@@ -1,9 +1,12 @@
+using InvoiceFlow.Application.Invoices;
 using InvoiceFlow.Domain.Entities;
 using InvoiceFlow.Infrastructure.Persistence;
 using InvoiceFlow.Tests;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 [assembly: AssemblyFixture(typeof(ApiFactory))]
 
@@ -14,11 +17,15 @@ public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     private readonly string _connectionString =
         $@"Server=(localdb)\MSSQLLocalDB;Database=InvoiceFlow_Tests_{Guid.NewGuid():N};Trusted_Connection=True";
 
+    public InMemoryInvoiceFileStorage FileStorage { get; } = new();
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
         builder.UseSetting("ConnectionStrings:DefaultConnection", _connectionString);
+        builder.UseSetting("ConnectionStrings:BlobStorage", "UseDevelopmentStorage=true");
         builder.UseSetting("Logging:LogLevel:Microsoft.EntityFrameworkCore", "None");
+        builder.ConfigureTestServices(services => services.AddSingleton<IInvoiceFileStorage>(FileStorage));
     }
 
     public InvoiceFlowDbContext CreateDbContext() =>

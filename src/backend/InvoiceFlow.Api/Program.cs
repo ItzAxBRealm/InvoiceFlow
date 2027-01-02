@@ -1,4 +1,6 @@
+using System.Text.Json.Serialization;
 using InvoiceFlow.Api.Endpoints;
+using InvoiceFlow.Application.Invoices;
 using InvoiceFlow.Application.Suppliers;
 using InvoiceFlow.Infrastructure;
 using InvoiceFlow.Infrastructure.Persistence;
@@ -6,7 +8,10 @@ using InvoiceFlow.Infrastructure.Persistence;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<SupplierService>();
+builder.Services.AddScoped<InvoiceService>();
 builder.Services.AddValidation();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 var app = builder.Build();
 
@@ -28,5 +33,6 @@ app.MapGet("/api/info", () =>
 });
 
 app.MapSupplierEndpoints();
+app.MapInvoiceEndpoints();
 
 app.Run();

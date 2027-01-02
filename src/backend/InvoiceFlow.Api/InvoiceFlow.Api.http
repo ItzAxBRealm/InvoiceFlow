@@ -13,3 +13,7 @@ Content-Type: application/json
   "abn": "51 824 753 556",
   "email": "accounts@example.com"
 }
+
+###
+
+GET {{host}}/api/companies/{{companyId}}/invoices
