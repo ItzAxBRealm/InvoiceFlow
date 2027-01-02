@@ -12,6 +12,11 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
         builder.Property(s => s.Abn).HasMaxLength(11);
         builder.Property(s => s.Email).HasMaxLength(254);
 
+        builder.HasIndex(s => s.CompanyId);
+        builder.HasIndex(s => new { s.CompanyId, s.Abn })
+            .IsUnique()
+            .HasFilter("[Abn] IS NOT NULL");
+
         builder.HasOne(s => s.Company)
             .WithMany(c => c.Suppliers)
             .HasForeignKey(s => s.CompanyId)

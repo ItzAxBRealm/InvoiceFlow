@@ -110,6 +110,8 @@ namespace InvoiceFlow.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CompanyId");
+
                     b.HasIndex("SupplierId");
 
                     b.HasIndex("CompanyId", "SupplierId", "InvoiceNumber")
@@ -180,6 +182,10 @@ namespace InvoiceFlow.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CompanyId");
+
+                    b.HasIndex("CompanyId", "Abn")
+                        .IsUnique()
+                        .HasFilter("[Abn] IS NOT NULL");
 
                     b.ToTable("Suppliers");
                 });

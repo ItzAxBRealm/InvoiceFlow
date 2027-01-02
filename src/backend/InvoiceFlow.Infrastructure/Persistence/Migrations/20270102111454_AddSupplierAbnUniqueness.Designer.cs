@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InvoiceFlow.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(InvoiceFlowDbContext))]
-    [Migration("20270102105922_DescribeYourChange")]
-    partial class DescribeYourChange
+    [Migration("20270102111454_AddSupplierAbnUniqueness")]
+    partial class AddSupplierAbnUniqueness
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -113,6 +113,8 @@ namespace InvoiceFlow.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CompanyId");
+
                     b.HasIndex("SupplierId");
 
                     b.HasIndex("CompanyId", "SupplierId", "InvoiceNumber")
@@ -183,6 +185,10 @@ namespace InvoiceFlow.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CompanyId");
+
+                    b.HasIndex("CompanyId", "Abn")
+                        .IsUnique()
+                        .HasFilter("[Abn] IS NOT NULL");
 
                     b.ToTable("Suppliers");
                 });

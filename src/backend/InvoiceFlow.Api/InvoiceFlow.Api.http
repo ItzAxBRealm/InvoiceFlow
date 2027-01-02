@@ -1,0 +1,15 @@
+@host = http://localhost:5002
+@companyId = 11111111-1111-1111-1111-111111111111
+
+GET {{host}}/api/companies/{{companyId}}/suppliers
+
+###
+
+POST {{host}}/api/companies/{{companyId}}/suppliers
+Content-Type: application/json
+
+{
+  "name": "Example Supplies",
+  "abn": "51 824 753 556",
+  "email": "accounts@example.com"
+}

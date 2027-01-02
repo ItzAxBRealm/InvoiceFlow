@@ -18,6 +18,7 @@ public class InvoiceConfiguration : IEntityTypeConfiguration<Invoice>
         builder.Property(i => i.TotalAmount).HasPrecision(18, 2);
         builder.Property(i => i.RowVersion).IsRowVersion();
 
+        builder.HasIndex(i => i.CompanyId);
         builder.HasIndex(i => new { i.CompanyId, i.SupplierId, i.InvoiceNumber })
             .IsUnique()
             .HasFilter($"[SupplierId] IS NOT NULL AND [InvoiceNumber] IS NOT NULL AND [Status] <> {(int)InvoiceStatus.Rejected}");

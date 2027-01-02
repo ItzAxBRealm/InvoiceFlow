@@ -6,4 +6,7 @@
     <Project Path="src/backend/InvoiceFlow.Domain/InvoiceFlow.Domain.csproj" />
     <Project Path="src/backend/InvoiceFlow.Infrastructure/InvoiceFlow.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InvoiceFlow.Tests/InvoiceFlow.Tests.csproj" />
+  </Folder>
 </Solution>
